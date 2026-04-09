@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kawsay - Misión y Visión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}">
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+    <header class="w-full shadow-lg fixed top-0 z-50">
+        <div class="bg-[#2d6a4f] text-white py-2 text-[10px] font-bold uppercase tracking-wider overflow-hidden relative">
+            <div class="flex w-max animate-marquee whitespace-nowrap">
+                <div class="flex gap-12 px-6">
+                    <span>Pura vida, pura fruta</span>
+                    <span>El corazón del campo</span>
+                    <span>Tu socio en el campo</span>
+                    <span>Sembrando bienestar</span>
+                    <span>Del campo a tu mesa</span>
+                    <span>Creciendo juntos</span>
+                    <span>ayudando al pequeño agricultor</span>
+                </div>
+                <div class="flex gap-12 px-6">
+                    <span>Pura vida, pura fruta</span>
+                    <span>El corazón del campo</span>
+                    <span>Tu socio en el campo</span>
+                    <span>Sembrando bienestar</span>
+                    <span>Del campo a tu mesa</span>
+                    <span>Creciendo juntos</span>
+                    <span>ayudando al pequeño agricultor</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bg-[#4d9258] text-white py-3 px-6">
+            <div class="container mx-auto flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Kawsay Logo" class="h-10 md:h-14">
+                </div>
+
+                <ul class="hidden lg:flex gap-4 xl:gap-6 text-[10px] xl:text-[11px] font-black uppercase tracking-tighter">
+                    <li><a href="{{ url_for('index') }}" class="hover:text-orange-200 transition">INICIO</a></li>
+                    <li><a href="{{ url_for('origen') }}" class="hover:text-orange-200 transition">ORIGEN</a></li>
+                    <li><a href="#" class="hover:text-orange-200 transition">SOCIOS</a></li>
+                    <li><a href="#" class="hover:text-orange-200 transition">CONTACTANOS</a></li>
+                    <li><a href="{{ url_for('convocatorias') }}" class="hover:text-orange-200 transition">CONVOCATORIA</a></li>
+                    <li><a href="#" class="hover:text-orange-200 transition">TESTIMONIOS</a></li>
+                    <li><a href="{{ url_for('mision_vision') }}" class="hover:text-orange-200 transition">MISION Y VISION</a></li>
+                </ul>
+
+                <div class="flex items-center gap-4 text-[12px] font-bold">
+                    <div class="flex items-center gap-1 cursor-pointer">
+                        ES <span class="text-[8px]">▼</span>
+                    </div>
+                    <button class="hover:scale-110 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+<body class="bg-white text-gray-800 font-sans">
+
+    <div class="h-28"></div>
+
+    <section class="relative h-[450px] w-full">
+        <img src="{{ url_for('static', filename='img/cosecha.jpg') }}" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/40 flex flex-col justify-center px-12 md:px-24">
+            <h1 class="text-white text-5xl md:text-7xl font-black italic uppercase leading-none">NUESTRO<br>PROPÓSITO</h1>
+        </div>
+    </section>
+
+    <div class="bg-black text-white py-4 text-center italic text-xl">
+        "Sembrando un Futuro Sostenible."
+    </div>
+
+    <section class="container mx-auto px-10 py-16 flex flex-col md:flex-row items-center gap-12">
+        <div class="md:w-1/2">
+            <img src="{{ url_for('static', filename='img/maracuya_cuchara.jpg') }}" class="rounded-3xl shadow-lg w-full h-80 object-cover">
+        </div>
+        <div class="md:w-1/2 text-right">
+            <h2 class="text-2xl font-black mb-4 italic uppercase">Trabajando junto al campo para brindar lo mejor de nuestra tierra al mercado nacional.</h2>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Ser el referente peruano en insumos de fruta para la gastronomía e industria alimentaria. Nos impulsa la innovación, la sostenibilidad y la frescura de nuestra tierra.
+            </p>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-10 py-16 flex flex-col md:flex-row-reverse items-center gap-12">
+        <div class="md:w-1/2">
+            <img src="{{ url_for('static', filename='img/maracuya_mano.jpg') }}" class="rounded-3xl shadow-lg w-full h-80 object-cover">
+        </div>
+        <div class="md:w-1/2">
+            <h3 class="text-orange-600 font-bold uppercase tracking-widest mb-2 text-center md:text-left">Misión</h3>
+            <h2 class="text-2xl font-black mb-4 italic uppercase text-center md:text-left">Enfocada en la Sostenibilidad</h2>
+            <p class="text-gray-600 text-sm leading-relaxed text-center md:text-left">
+                Producir con excelencia técnica y compromiso ético, asegurando una producción de calidad superior que respete el entorno mediante la reducción del impacto ambiental en cada proceso.
+            </p>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-10 py-16 flex flex-col md:flex-row items-center gap-12">
+        <div class="md:w-1/2">
+            <img src="{{ url_for('static', filename='img/campo_verde.jpg') }}" class="rounded-3xl shadow-lg w-full h-80 object-cover">
+        </div>
+        <div class="md:w-1/2 text-right">
+            <h3 class="text-orange-600 font-bold uppercase tracking-widest mb-2">Visión</h3>
+            <h2 class="text-2xl font-black mb-4 italic uppercase">El Horizonte Kawsay</h2>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Ser la asociación prestigiosa líder del sector, trabajando para consolidar nuestra unión y ser referentes nacionales en producción sostenible y desarrollo rural.
+            </p>
+        </div>
+    </section>
+
+    <section class="bg-gray-50 py-16">
+        <div class="container mx-auto px-10 text-center">
+            <h2 class="text-2xl font-black mb-10 uppercase italic">Descubre nuestro origen</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <img src="{{ url_for('static', filename='img/gal1.jpg') }}" class="rounded-2xl h-40 w-full object-cover">
+                <img src="{{ url_for('static', filename='img/gal2.jpg') }}" class="rounded-2xl h-40 w-full object-cover">
+                <img src="{{ url_for('static', filename='img/gal3.jpg') }}" class="rounded-2xl h-40 w-full object-cover">
+                <img src="{{ url_for('static', filename='img/gal4.jpg') }}" class="rounded-2xl h-40 w-full object-cover">
+            </div>
+            <a href="{{ url_for('origen') }}" class="bg-[#8cc682] text-white px-8 py-2 rounded-full font-bold hover:bg-[#7bb571] transition uppercase text-sm">Ver más</a>
+        </div>
+    </section>
+
+    <footer class="bg-[#4d9258] text-white py-12 px-8 mt-12">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 items-start text-left">
+            
+            <div class="space-y-1">
+                <h3 class="font-bold text-sm uppercase tracking-wider mb-3">CONTACTO</h3>
+                <div class="text-[11px] leading-relaxed opacity-90 font-medium space-y-0.5">
+                    <p>(+993) 837 883388</p>
+                    <p>Quilmaná, 261</p>
+                    <p>Kawsay@gmail.com</p>
+                    <p>www.kawsay.com</p>
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <h3 class="font-bold text-sm uppercase tracking-wider mb-3">INFORMACIÓN</h3>
+                <ul class="text-[11px] leading-relaxed opacity-90 space-y-1.5 font-medium">
+                    <li><a href="#" class="hover:underline hover:text-orange-100 transition">Nosotros</a></li>
+                    <li><a href="#" class="hover:underline hover:text-orange-100 transition">Socios</a></li>
+                    <li><a href="#" class="hover:underline hover:text-orange-100 transition">Términos y Condiciones</a></li>
+                    <li><a href="#" class="hover:underline hover:text-orange-100 transition">Libro de Reclamaciones</a></li>
+                </ul>
+            </div>
+
+            <div class="flex justify-center md:justify-end md:self-center">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Kawsay" class="h-28 opacity-90 brightness-0 invert">
+            </div>
+        </div>
+
+        <div class="container mx-auto mt-10 flex justify-end gap-3.5">
+            <a href="#" class="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:scale-110 transition shadow-md">
+                <span class="text-[10px] font-bold text-white">w</span>
+            </a>
+            <a href="#" class="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:scale-110 transition shadow-md">
+                <span class="text-[10px] font-bold text-white">in</span>
+            </a>
+            <a href="#" class="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:scale-110 transition shadow-md">
+                <span class="text-[10px] font-bold text-white">ig</span>
+            </a>
+            <a href="#" class="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:scale-110 transition shadow-md">
+                <span class="text-[10px] font-bold text-white">f</span>
+            </a>
+        </div>
+    </footer>
+
+    </body>
+</html>

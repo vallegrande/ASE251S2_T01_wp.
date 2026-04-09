@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  /* Definimos la animación personalizada */
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* La asignamos a una clase de Tailwind */
+  --animate-marquee: marquee 30s linear infinite;
+}

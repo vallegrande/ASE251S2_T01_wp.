@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kawsay - Origen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}">
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+    <header class="w-full shadow-lg fixed top-0 z-50">
+        <div class="bg-[#2d6a4f] text-white py-2 text-[10px] font-bold uppercase tracking-wider overflow-hidden relative">
+            <div class="flex w-max animate-marquee whitespace-nowrap">
+                <div class="flex gap-12 px-6">
+                    <span>Pura vida, pura fruta</span>
+                    <span>El corazón del campo</span>
+                    <span>Tu socio en el campo</span>
+                    <span>Sembrando bienestar</span>
+                    <span>Del campo a tu mesa</span>
+                    <span>Creciendo juntos</span>
+                    <span>ayudando al pequeño agricultor</span>
+                </div>
+                <div class="flex gap-12 px-6">
+                    <span>Pura vida, pura fruta</span>
+                    <span>El corazón del campo</span>
+                    <span>Tu socio en el campo</span>
+                    <span>Sembrando bienestar</span>
+                    <span>Del campo a tu mesa</span>
+                    <span>Creciendo juntos</span>
+                    <span>ayudando al pequeño agricultor</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bg-[#4d9258] text-white py-3 px-6">
+            <div class="container mx-auto flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Kawsay Logo" class="h-10 md:h-14">
+                </div>
+
+                <ul class="hidden lg:flex gap-4 xl:gap-6 text-[10px] xl:text-[11px] font-black uppercase tracking-tighter">
+                    <li><a href="{{ url_for('index') }}" class="hover:text-orange-200 transition">INICIO</a></li>
+                    <li><a href="{{ url_for('origen') }}" class="hover:text-orange-200 transition">ORIGEN</a></li>
+                    <li><a href="#" class="hover:text-orange-200 transition">SOCIOS</a></li>
+                    <li><a href="#" class="hover:text-orange-200 transition">CONTACTANOS</a></li>
+                    <li><a href="{{ url_for('convocatorias') }}" class="hover:text-orange-200 transition">CONVOCATORIA</a></li>
+                    <li><a href="#" class="hover:text-orange-200 transition">TESTIMONIOS</a></li>
+                    <li><a href="{{ url_for('mision_vision') }}" class="hover:text-orange-200 transition">MISION Y VISION</a></li>
+                </ul>
+
+                <div class="flex items-center gap-4 text-[12px] font-bold">
+                    <div class="flex items-center gap-1 cursor-pointer">
+                        ES <span class="text-[8px]">▼</span>
+                    </div>
+                    <button class="hover:scale-110 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="h-28"></div>
+
+    <section class="relative h-[500px] w-full">
+        <img src="{{ url_for('static', filename='img/campo_kawsay.png') }}" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/20 flex flex-col justify-center px-20">
+            <h1 class="text-white text-6xl font-black italic uppercase leading-none">NUESTRO<br>ORIGEN</h1>
+        </div>
+    </section>
+
+    <div class="bg-black text-white py-4 text-center italic text-xl">
+        "Raíces de Nuestra Tierra."
+    </div>
+
+    <section class="container mx-auto px-10 py-20 flex flex-col md:flex-row items-center gap-16">
+        <div class="flex-1">
+            <img src="{{ url_for('static', filename='img/agricultora.png') }}" class="rounded-3xl shadow-xl w-full">
+        </div>
+        <div class="flex-1">
+            <h2 class="text-3xl font-black mb-6 text-gray-800 italic uppercase">Tres Años Cultivando un Sueño</h2>
+            <p class="text-gray-600 leading-relaxed text-lg mb-6 text-justify">
+                Kawsay nació de la visión de un pequeño grupo unido por una idea clara: fortalecer el campo a través de la asociación. Durante dos años trabajamos de manera informal, consolidando nuestras bases con poco más que esperanza y trabajo duro. Hoy, celebramos tres años de historia.
+            </p>
+        </div>
+    </section>
+
+    <hr class="container mx-auto border-gray-200 my-10">
+
+    <section class="container mx-auto px-10 py-16 text-center">
+        <h2 class="text-3xl font-black mb-16 tracking-tighter italic">NUESTROS PILARES</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="flex flex-col items-center">
+                <img src="{{ url_for('static', filename='img/pilar1.png') }}" class="h-32 mb-4 object-contain">
+                <p class="font-bold text-lg">Confianza Mutua</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <img src="{{ url_for('static', filename='img/pilar2.png') }}" class="h-32 mb-4 object-contain">
+                <p class="font-bold text-lg">Identidad Local</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <img src="{{ url_for('static', filename='img/pilar3.png') }}" class="h-32 mb-4 object-contain">
+                <p class="font-bold text-lg">Calidad Garantizada</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#4d9258] text-white py-12 px-8 mt-12">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 items-start text-left">
+            
+            <div class="space-y-1">
+                <h3 class="font-bold text-sm uppercase tracking-wider mb-3">CONTACTO</h3>
+                <div class="text-[11px] leading-relaxed opacity-90 font-medium space-y-0.5">
+                    <p>(+993) 837 883388</p>
+                    <p>Quilmaná, 261</p>
+                    <p>Kawsay@gmail.com</p>
+                    <p>www.kawsay.com</p>
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <h3 class="font-bold text-sm uppercase tracking-wider mb-3">INFORMACIÓN</h3>
+                <ul class="text-[11px] leading-relaxed opacity-90 space-y-1.5 font-medium">
+                    <li><a href="#" class="hover:underline hover:text-orange-100 transition">Nosotros</a></li>
+                    <li><a href="#" class="hover:underline hover:text-orange-100 transition">Socios</a></li>
+                    <li><a href="#" class="hover:underline hover:text-orange-100 transition">Términos y Condiciones</a></li>
+                    <li><a href="#" class="hover:underline hover:text-orange-100 transition">Libro de Reclamaciones</a></li>
+                </ul>
+            </div>
+
+            <div class="flex justify-center md:justify-end md:self-center">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Kawsay" class="h-28 opacity-90 brightness-0 invert">
+            </div>
+        </div>
+
+        <div class="container mx-auto mt-10 flex justify-end gap-3.5">
+            <a href="#" class="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:scale-110 transition shadow-md">
+                <span class="text-[10px] font-bold text-white">w</span>
+            </a>
+            <a href="#" class="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:scale-110 transition shadow-md">
+                <span class="text-[10px] font-bold text-white">in</span>
+            </a>
+            <a href="#" class="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:scale-110 transition shadow-md">
+                <span class="text-[10px] font-bold text-white">ig</span>
+            </a>
+            <a href="#" class="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:scale-110 transition shadow-md">
+                <span class="text-[10px] font-bold text-white">f</span>
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>
