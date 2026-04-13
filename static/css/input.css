@@ -1,12 +1,67 @@
 @import "tailwindcss";
 
 @theme {
-  /* Definimos la animación personalizada */
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
   }
-
-  /* La asignamos a una clase de Tailwind */
   --animate-marquee: marquee 30s linear infinite;
+  --color-kawsay-green: #5c8a58;
+}
+
+/* === NAVBAR === */
+
+#nav-logo {
+    display: block !important;
+    height: 105px !important;
+    width: auto !important;
+    max-height: 105px !important;
+    transition: all 0.4s ease-in-out;
+}
+
+.kawsay-nav-scrolled #nav-logo,
+.kawsay-nav-hovered #nav-logo {
+    height: 55px !important;
+    max-height: 55px !important;
+}
+
+.nav-container-fino {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 4rem;
+}
+
+#navbar {
+    background-color: transparent;
+    transition: background-color 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+    padding: 10px 0 !important;
+}
+
+#nav-links a {
+    color: white !important;
+    transition: color 0.4s ease;
+}
+
+#navbar.kawsay-nav-hovered {
+    background-color: white !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+#navbar.kawsay-nav-hovered #nav-links a {
+    color: #2d6a4f !important;
+}
+
+#navbar.kawsay-nav-scrolled {
+    background-color: white !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+}
+
+#navbar.kawsay-nav-scrolled #nav-links a {
+    color: #000000 !important;
 }
