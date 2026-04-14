@@ -19,6 +19,10 @@ def mision_vision():
 def convocatorias():
     return render_template('convocatorias.html')
 
+@app.route('/produccion.html')
+def produccion():
+    return render_template('produccion.html')
+
 # ESTO SIEMPRE AL FINAL
 if __name__ == '__main__':
     app.run(debug=True)

@@ -36,22 +36,23 @@
 <nav id="navbar" style="position: fixed; top: 32px; width: 100%; z-index: 49; transition: all 0.4s; padding: 20px 0;">
     <div style="max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 50px;">
         <div style="flex-shrink: 0;">
-            <img id="nav-logo" src="{{ url_for('static', filename='img/logo.png') }}" 
+            <img id="nav-logo" src="{{ url_for('static', filename='img/logos/logo.png') }}" 
                 style="height: 70px !important; width: auto !important; display: block;" alt="Kawsay">
         </div>
         <ul id="nav-links" style="display: flex; list-style: none; gap: 30px; margin: 0; padding: 0; font-family: sans-serif; font-weight: bold; font-size: 9px; text-transform: uppercase; letter-spacing: 1px;">
             <li><a href="#" style="color: inherit; text-decoration: none;">Inicio</a></li>
-            <li><a href="#" style="color: inherit; text-decoration: none;">Origen</a></li>
+            <li><a href="{{ url_for('origen') }}" style="color: inherit; text-decoration: none;">Origen</a></li>
             <li><a href="#" style="color: inherit; text-decoration: none;">Socios</a></li>
             <li><a href="#" style="color: inherit; text-decoration: none;">Contáctanos</a></li>
             <li><a href="#" style="color: inherit; text-decoration: none;">Misión y Visión</a></li>
+            <li><a href="{{ url_for('produccion') }}" style="color: inherit; text-decoration: none;">Producción</a></li>
         </ul>
     </div>
 </nav>
     </header>
 
     <section class="relative h-[300px] md:h-[500px]">
-        <img src="{{ url_for('static', filename='img/campo.jpg') }}" alt="Campo Kawsay" class="w-full h-full object-cover">
+        <img src="{{ url_for('static', filename='img/Portadas/inicio.webp') }}" alt="Campo Kawsay" class="w-full h-full object-cover">
     </section>
 
     <section class="container mx-auto px-6 py-20 flex flex-col md:flex-row items-center gap-12">

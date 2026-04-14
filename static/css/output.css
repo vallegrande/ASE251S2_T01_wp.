@@ -21,6 +21,7 @@
     --spacing: 0.25rem;
     --container-lg: 32rem;
     --container-4xl: 56rem;
+    --container-5xl: 64rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
     --text-base: 1rem;
@@ -212,6 +213,9 @@
   }
 }
 @layer utilities {
+  .visible {
+    visibility: visible;
+  }
   .absolute {
     position: absolute;
   }
@@ -263,11 +267,17 @@
   .mx-auto {
     margin-inline: auto;
   }
+  .my-4 {
+    margin-block: calc(var(--spacing) * 4);
+  }
   .my-10 {
     margin-block: calc(var(--spacing) * 10);
   }
   .mt-0 {
     margin-top: calc(var(--spacing) * 0);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
   }
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
@@ -329,6 +339,9 @@
   .h-10 {
     height: calc(var(--spacing) * 10);
   }
+  .h-16 {
+    height: calc(var(--spacing) * 16);
+  }
   .h-24 {
     height: calc(var(--spacing) * 24);
   }
@@ -340,6 +353,9 @@
   }
   .h-40 {
     height: calc(var(--spacing) * 40);
+  }
+  .h-56 {
+    height: calc(var(--spacing) * 56);
   }
   .h-64 {
     height: calc(var(--spacing) * 64);
@@ -365,6 +381,9 @@
   .w-8 {
     width: calc(var(--spacing) * 8);
   }
+  .w-28 {
+    width: calc(var(--spacing) * 28);
+  }
   .w-64 {
     width: calc(var(--spacing) * 64);
   }
@@ -377,6 +396,9 @@
   .max-w-4xl {
     max-width: var(--container-4xl);
   }
+  .max-w-5xl {
+    max-width: var(--container-5xl);
+  }
   .max-w-\[280px\] {
     max-width: 280px;
   }
@@ -388,6 +410,9 @@
   }
   .flex-shrink {
     flex-shrink: 1;
+  }
+  .flex-shrink-0 {
+    flex-shrink: 0;
   }
   .animate-marquee {
     animation: var(--animate-marquee);
@@ -518,6 +543,9 @@
   .bg-\[\#bce4c2\] {
     background-color: #bce4c2;
   }
+  .bg-\[\#c8e6c0\] {
+    background-color: #c8e6c0;
+  }
   .bg-\[\#d1d5db\] {
     background-color: #d1d5db;
   }
@@ -568,6 +596,9 @@
   }
   .p-10 {
     padding: calc(var(--spacing) * 10);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
   }
   .px-6 {
     padding-inline: calc(var(--spacing) * 6);
@@ -713,6 +744,9 @@
   }
   .whitespace-nowrap {
     white-space: nowrap;
+  }
+  .text-\[\#1a3a1a\] {
+    color: #1a3a1a;
   }
   .text-\[\#2d6a4f\] {
     color: #2d6a4f;
@@ -1039,6 +1073,143 @@
 }
 #navbar.kawsay-nav-scrolled #nav-links a {
   color: #000000 !important;
+}
+.flip-card {
+  height: 280px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+.flip-card:hover .flip-inner {
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+}
+.flip-front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.flip-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+  border-radius: 16px;
+  background: #2d6a4f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+.flip-back h3 {
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.flip-back p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.fase-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.5s ease, transform 0.5s ease, background 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.fase-row.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.fase-row:hover {
+  background: white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  transform: scale(1.02);
+}
+.fase-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #2d6a4f;
+  border-radius: 4px 0 0 4px;
+}
+.fase-nombre {
+  font-weight: 700;
+  font-size: 13px;
+  color: #1a3a1a;
+  width: 110px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.fase-meses {
+  font-size: 12px;
+  color: #3a5a3a;
+  flex: 1;
+}
+.estrellas {
+  display: flex;
+  gap: 3px;
+}
+.estrella {
+  font-size: 16px;
+  opacity: 0;
+  transform: scale(0) rotate(-30deg);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  color: #f4a500;
+}
+.estrella.visible {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+.fase-row:hover .estrella {
+  animation: starPulse 0.4s ease forwards;
+}
+@keyframes starPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 @property --tw-space-y-reverse {
   syntax: "*";

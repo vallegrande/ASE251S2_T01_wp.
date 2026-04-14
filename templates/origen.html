@@ -8,64 +8,50 @@
 </head>
 <body class="bg-white text-gray-800 font-sans">
 
-    <header class="w-full shadow-lg fixed top-0 z-50">
-        <div class="bg-[#2d6a4f] text-white py-2 text-[10px] font-bold uppercase tracking-wider overflow-hidden relative">
-            <div class="flex w-max animate-marquee whitespace-nowrap">
-                <div class="flex gap-12 px-6">
-                    <span>Pura vida, pura fruta</span>
-                    <span>El corazón del campo</span>
-                    <span>Tu socio en el campo</span>
-                    <span>Sembrando bienestar</span>
-                    <span>Del campo a tu mesa</span>
-                    <span>Creciendo juntos</span>
-                    <span>ayudando al pequeño agricultor</span>
-                </div>
-                <div class="flex gap-12 px-6">
-                    <span>Pura vida, pura fruta</span>
-                    <span>El corazón del campo</span>
-                    <span>Tu socio en el campo</span>
-                    <span>Sembrando bienestar</span>
-                    <span>Del campo a tu mesa</span>
-                    <span>Creciendo juntos</span>
-                    <span>ayudando al pequeño agricultor</span>
-                </div>
+    <header class="w-full fixed top-0 z-50">
+    <div class="bg-[#2d6a4f] text-white py-2 text-[10px] font-bold uppercase tracking-wider overflow-hidden relative">
+        <div class="flex w-max animate-marquee whitespace-nowrap">
+            <div class="flex gap-12 px-6">
+                <span>Pura vida, pura fruta</span>
+                <span>El corazón del campo</span>
+                <span>Tu socio en el campo</span>
+                <span>Sembrando bienestar</span>
+                <span>Del campo a tu mesa</span>
+                <span>Creciendo juntos</span>
+                <span>ayudando al pequeño agricultor</span>
+            </div>
+            <div class="flex gap-12 px-6">
+                <span>Pura vida, pura fruta</span>
+                <span>El corazón del campo</span>
+                <span>Tu socio en el campo</span>
+                <span>Sembrando bienestar</span>
+                <span>Del campo a tu mesa</span>
+                <span>Creciendo juntos</span>
+                <span>ayudando al pequeño agricultor</span>
             </div>
         </div>
+    </div>
+</header>
 
-        <nav class="bg-[#4d9258] text-white py-3 px-6">
-            <div class="container mx-auto flex justify-between items-center">
-                <div class="flex items-center">
-                    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Kawsay Logo" class="h-10 md:h-14">
-                </div>
-
-                <ul class="hidden lg:flex gap-4 xl:gap-6 text-[10px] xl:text-[11px] font-black uppercase tracking-tighter">
-                    <li><a href="{{ url_for('index') }}" class="hover:text-orange-200 transition">INICIO</a></li>
-                    <li><a href="{{ url_for('origen') }}" class="hover:text-orange-200 transition">ORIGEN</a></li>
-                    <li><a href="#" class="hover:text-orange-200 transition">SOCIOS</a></li>
-                    <li><a href="#" class="hover:text-orange-200 transition">CONTACTANOS</a></li>
-                    <li><a href="{{ url_for('convocatorias') }}" class="hover:text-orange-200 transition">CONVOCATORIA</a></li>
-                    <li><a href="#" class="hover:text-orange-200 transition">TESTIMONIOS</a></li>
-                    <li><a href="{{ url_for('mision_vision') }}" class="hover:text-orange-200 transition">MISION Y VISION</a></li>
-                </ul>
-
-                <div class="flex items-center gap-4 text-[12px] font-bold">
-                    <div class="flex items-center gap-1 cursor-pointer">
-                        ES <span class="text-[8px]">▼</span>
-                    </div>
-                    <button class="hover:scale-110 transition">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </nav>
+<nav id="navbar" style="position: fixed; top: 32px; width: 100%; z-index: 49; transition: all 0.4s; padding: 20px 0;">
+    <div style="max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 50px;">
+        <div style="flex-shrink: 0;">
+            <img id="nav-logo" src="{{ url_for('static', filename='img/logos/logo.png') }}" 
+                style="height: 70px !important; width: auto !important; display: block;" alt="Kawsay">
+        </div>
+        <ul id="nav-links" style="display: flex; list-style: none; gap: 30px; margin: 0; padding: 0; font-family: sans-serif; font-weight: bold; font-size: 10px; text-transform: uppercase; letter-spacing: 1px;">
+            <li><a href="#" style="color: inherit; text-decoration: none;">Inicio</a></li>
+            <li><a href="#" style="color: inherit; text-decoration: none;">Origen</a></li>
+            <li><a href="#" style="color: inherit; text-decoration: none;">Socios</a></li>
+            <li><a href="#" style="color: inherit; text-decoration: none;">Contáctanos</a></li>
+            <li><a href="#" style="color: inherit; text-decoration: none;">Misión y Visión</a></li>
+        </ul>
+    </div>
+</nav>
     </header>
 
-    <div class="h-28"></div>
-
     <section class="relative h-[500px] w-full">
-        <img src="{{ url_for('static', filename='img/campo_kawsay.png') }}" class="w-full h-full object-cover">
+        <img src="{{ url_for('static', filename='img/Portadas/campo.webp') }}" class="w-full h-full object-cover">
         <div class="absolute inset-0 bg-black/20 flex flex-col justify-center px-20">
             <h1 class="text-white text-6xl font-black italic uppercase leading-none">NUESTRO<br>ORIGEN</h1>
         </div>
@@ -90,22 +76,56 @@
     <hr class="container mx-auto border-gray-200 my-10">
 
     <section class="container mx-auto px-10 py-16 text-center">
-        <h2 class="text-3xl font-black mb-16 tracking-tighter italic">NUESTROS PILARES</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-            <div class="flex flex-col items-center">
-                <img src="{{ url_for('static', filename='img/pilar1.png') }}" class="h-32 mb-4 object-contain">
-                <p class="font-bold text-lg">Confianza Mutua</p>
+    <h2 class="text-3xl font-black mb-16 tracking-tighter italic">NUESTROS PILARES</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+        <div>
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="{{ url_for('static', filename='img/Descripciones/pilar1.jpg') }}" alt="Confianza Mutua">
+                    </div>
+                    <div class="flip-back">
+                        <h3>Confianza Mutua</h3>
+                        <p>Nuestra palabra es el contrato más fuerte. Crecemos juntos bajo el respeto y la transparencia.</p>
+                    </div>
+                </div>
             </div>
-            <div class="flex flex-col items-center">
-                <img src="{{ url_for('static', filename='img/pilar2.png') }}" class="h-32 mb-4 object-contain">
-                <p class="font-bold text-lg">Identidad Local</p>
-            </div>
-            <div class="flex flex-col items-center">
-                <img src="{{ url_for('static', filename='img/pilar3.png') }}" class="h-32 mb-4 object-contain">
-                <p class="font-bold text-lg">Calidad Garantizada</p>
-            </div>
+            <p class="font-bold text-lg mt-3">Confianza</p>
         </div>
-    </section>
+
+        <div>
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="{{ url_for('static', filename='img/Descripciones/pilar2.jpg') }}" alt="Identidad Local">
+                    </div>
+                    <div class="flip-back">
+                        <h3>Identidad Local</h3>
+                        <p>Somos productores orgullosos de nuestra tierra, trabajando desde el corazón del campo peruano.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="font-bold text-lg mt-3">Identidad Local</p>
+        </div>
+
+        <div>
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="{{ url_for('static', filename='img/Descripciones/pilar3.jpg') }}" alt="Calidad Garantizada">
+                    </div>
+                    <div class="flip-back">
+                        <h3>Calidad Garantizada</h3>
+                        <p>Transformamos la esperanza inicial en procesos rigurosos que aseguran el mejor fruto.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="font-bold text-lg mt-3">Calidad Garantizada</p>
+        </div>
+
+    </div>
+</section>
 
     <footer class="bg-[#4d9258] text-white py-12 px-8 mt-12">
         <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 items-start text-left">
@@ -131,7 +151,7 @@
             </div>
 
             <div class="flex justify-center md:justify-end md:self-center">
-                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Kawsay" class="h-28 opacity-90 brightness-0 invert">
+                <img src="{{ url_for('static', filename='img/logos/logo.png') }}" alt="Logo Kawsay" class="h-28 opacity-90 brightness-0 invert">
             </div>
         </div>
 
@@ -150,6 +170,6 @@
             </a>
         </div>
     </footer>
-
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
