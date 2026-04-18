@@ -10,9 +10,8 @@ def index():
 def origen():
     return render_template('origen.html')
 
-@app.route('/mision-y-vision')
-def mision_vision():
-    # Asegúrate de que el archivo se llame mision.html en tu carpeta templates
+@app.route('/mision-y-vision') # Esta es la URL de la barra del navegador
+def mision(): # Este es el 'endpoint' que busca url_for
     return render_template('mision.html')
 
 @app.route('/convocatorias')
