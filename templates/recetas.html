@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kawsay - Recetas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}">
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+    <header class="w-full fixed top-0 z-50">
+        <div class="bg-[#2d6a4f] text-white py-2 text-[10px] font-bold uppercase tracking-wider overflow-hidden relative">
+            <div class="flex w-max animate-marquee whitespace-nowrap">
+                <div class="flex gap-12 px-6">
+                    <span>Pura vida, pura fruta</span>
+                    <span>El corazón del campo</span>
+                    <span>Tu socio en el campo</span>
+                    <span>Sembrando bienestar</span>
+                    <span>Del campo a tu mesa</span>
+                    <span>Creciendo juntos</span>
+                    <span>Ayudando al pequeño agricultor</span>
+                </div>
+                <div class="flex gap-12 px-6">
+                    <span>Pura vida, pura fruta</span>
+                    <span>El corazón del campo</span>
+                    <span>Tu socio en el campo</span>
+                    <span>Sembrando bienestar</span>
+                    <span>Del campo a tu mesa</span>
+                    <span>Creciendo juntos</span>
+                    <span>Ayudando al pequeño agricultor</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav id="navbar" style="position: fixed; top: 32px; width: 100%; z-index: 49; transition: all 0.4s; padding: 20px 0;">
+        <div style="max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 50px;">
+            <div style="flex-shrink: 0;">
+                <img id="nav-logo" src="{{ url_for('static', filename='img/logos/logo.png') }}"
+                    style="height: 70px !important; width: auto !important; display: block;" alt="Kawsay">
+            </div>
+            <ul id="nav-links" style="display: flex; list-style: none; gap: 30px; margin: 0; padding: 0; font-family: sans-serif; font-weight: bold; font-size: 10px; text-transform: uppercase; letter-spacing: 1px;">
+                <li><a href="{{ url_for('index') }}" style="color: inherit; text-decoration: none;">Inicio</a></li>
+                <li><a href="{{ url_for('origen') }}" style="color: inherit; text-decoration: none;">Origen</a></li>
+                <li><a href="#" style="color: inherit; text-decoration: none;">Socios</a></li>
+                <li><a href="#" style="color: inherit; text-decoration: none;">Contáctanos</a></li>
+                <li><a href="{{ url_for('mision') }}" style="color: inherit; text-decoration: none;">Misión y Visión</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="relative h-screen w-full">
+        <img src="{{ url_for('static', filename='img/Portadas/recetas.jpg') }}" class="w-full h-full object-cover" alt="Recetas">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-black/10 flex flex-col justify-center px-20">
+            <p class="text-[#8cc682] font-bold uppercase tracking-widest text-sm mb-4">Aplicaciones profesionales</p>
+            <h1 class="text-white text-7xl font-black italic uppercase leading-none mb-6">RECETAS<br>CON MARACUYÁ</h1>
+            <p class="text-white/80 text-lg max-w-xl leading-relaxed">Inspírate con nuestras aplicaciones para la industria gastronómica, repostería y bebidas.</p>
+        </div>
+    </section>
+
+    <!-- FRASE -->
+    <div class="bg-[#2d6a4f] text-white py-5 text-center italic text-xl font-light tracking-wide">
+        "El maracuyá Kawsay — el ingrediente que transforma tu propuesta."
+    </div>
+
+    <!-- RECETAS -->
+    <section class="container mx-auto px-10 py-20">
+        <div class="text-center mb-14">
+            <span class="text-[#2d6a4f] font-bold uppercase tracking-widest text-xs">Inspiración para tu negocio</span>
+            <h2 class="text-4xl font-black uppercase italic mt-2 text-gray-800">Aplicaciones del Maracuyá</h2>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="flex gap-3 flex-wrap justify-center mb-12" id="filtros">
+            <button onclick="filtrar('todos',this)" class="filtro-btn filtro-activo px-6 py-2 rounded-full border-2 border-[#2d6a4f] text-[#2d6a4f] font-bold text-xs uppercase tracking-widest transition">Todos</button>
+            <button onclick="filtrar('coctel',this)" class="filtro-btn px-6 py-2 rounded-full border-2 border-[#2d6a4f] text-[#2d6a4f] font-bold text-xs uppercase tracking-widest transition">Cócteles</button>
+            <button onclick="filtrar('reposteria',this)" class="filtro-btn px-6 py-2 rounded-full border-2 border-[#2d6a4f] text-[#2d6a4f] font-bold text-xs uppercase tracking-widest transition">Repostería</button>
+            <button onclick="filtrar('gastronomia',this)" class="filtro-btn px-6 py-2 rounded-full border-2 border-[#2d6a4f] text-[#2d6a4f] font-bold text-xs uppercase tracking-widest transition">Gastronomía</button>
+            <button onclick="filtrar('industria',this)" class="filtro-btn px-6 py-2 rounded-full border-2 border-[#2d6a4f] text-[#2d6a4f] font-bold text-xs uppercase tracking-widest transition">Industria</button>
+        </div>
+
+        <!-- GRID DE CARDS -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="recetasGrid">
+
+            <div class="receta-card" data-cat="coctel" onclick="abrirModal(0)">
+                <div class="relative h-52 bg-[#fff3cd] rounded-t-2xl overflow-hidden flex items-center justify-center">
+                    <span class="text-6xl">🍹</span>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    <span class="absolute top-3 left-3 bg-[#2d6a4f] text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Cóctel</span>
+                </div>
+                <div class="p-5 border border-t-0 border-gray-100 rounded-b-2xl">
+                    <h3 class="font-black uppercase text-sm text-[#1a3a1a] mb-2 tracking-wide">Sour de Maracuyá</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed mb-4">Clásico peruano con pulpa fresca, pisco y jugo de limón. Ideal para bares y restaurantes.</p>
+                    <div class="flex gap-4 text-[10px] text-gray-400 font-medium">
+                        <span>⏱ 5 min</span>
+                        <span>👥 1 porción</span>
+                        <span>⭐ Premium</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="receta-card" data-cat="reposteria" onclick="abrirModal(1)">
+                <div class="relative h-52 bg-[#fce4ec] rounded-t-2xl overflow-hidden flex items-center justify-center">
+                    <span class="text-6xl">🎂</span>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    <span class="absolute top-3 left-3 bg-[#2d6a4f] text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Repostería</span>
+                </div>
+                <div class="p-5 border border-t-0 border-gray-100 rounded-b-2xl">
+                    <h3 class="font-black uppercase text-sm text-[#1a3a1a] mb-2 tracking-wide">Mousse de Maracuyá</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed mb-4">Textura cremosa y sabor intenso. Perfecta para pastelerías y producción a gran escala.</p>
+                    <div class="flex gap-4 text-[10px] text-gray-400 font-medium">
+                        <span>⏱ 30 min</span>
+                        <span>👥 10 porciones</span>
+                        <span>⭐ Industrial</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="receta-card" data-cat="gastronomia" onclick="abrirModal(2)">
+                <div class="relative h-52 bg-[#e8f5e9] rounded-t-2xl overflow-hidden flex items-center justify-center">
+                    <span class="text-6xl">🍽️</span>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    <span class="absolute top-3 left-3 bg-[#2d6a4f] text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Gastronomía</span>
+                </div>
+                <div class="p-5 border border-t-0 border-gray-100 rounded-b-2xl">
+                    <h3 class="font-black uppercase text-sm text-[#1a3a1a] mb-2 tracking-wide">Salsa de Maracuyá</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed mb-4">Reducción agridulce para mariscos y carnes. Sello diferenciador en cualquier menú.</p>
+                    <div class="flex gap-4 text-[10px] text-gray-400 font-medium">
+                        <span>⏱ 15 min</span>
+                        <span>👥 20 porciones</span>
+                        <span>⭐ Chef</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="receta-card" data-cat="industria" onclick="abrirModal(3)">
+                <div class="relative h-52 bg-[#e3f2fd] rounded-t-2xl overflow-hidden flex items-center justify-center">
+                    <span class="text-6xl">🧴</span>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    <span class="absolute top-3 left-3 bg-[#2d6a4f] text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Industria</span>
+                </div>
+                <div class="p-5 border border-t-0 border-gray-100 rounded-b-2xl">
+                    <h3 class="font-black uppercase text-sm text-[#1a3a1a] mb-2 tracking-wide">Néctar Industrial</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed mb-4">Formulación para producción masiva de néctares y jugos con pulpa Kawsay certificada.</p>
+                    <div class="flex gap-4 text-[10px] text-gray-400 font-medium">
+                        <span>⏱ Proceso</span>
+                        <span>👥 1000 L</span>
+                        <span>⭐ Export</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="receta-card" data-cat="coctel" onclick="abrirModal(4)">
+                <div class="relative h-52 bg-[#f3e5f5] rounded-t-2xl overflow-hidden flex items-center justify-center">
+                    <span class="text-6xl">🥤</span>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    <span class="absolute top-3 left-3 bg-[#2d6a4f] text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Cóctel</span>
+                </div>
+                <div class="p-5 border border-t-0 border-gray-100 rounded-b-2xl">
+                    <h3 class="font-black uppercase text-sm text-[#1a3a1a] mb-2 tracking-wide">Limonada de Maracuyá</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed mb-4">Refrescante combinación tropical. Alta rotación en restaurantes y hoteles.</p>
+                    <div class="flex gap-4 text-[10px] text-gray-400 font-medium">
+                        <span>⏱ 3 min</span>
+                        <span>👥 1 porción</span>
+                        <span>⭐ Popular</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="receta-card" data-cat="reposteria" onclick="abrirModal(5)">
+                <div class="relative h-52 bg-[#fff8e1] rounded-t-2xl overflow-hidden flex items-center justify-center">
+                    <span class="text-6xl">🍮</span>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    <span class="absolute top-3 left-3 bg-[#2d6a4f] text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Repostería</span>
+                </div>
+                <div class="p-5 border border-t-0 border-gray-100 rounded-b-2xl">
+                    <h3 class="font-black uppercase text-sm text-[#1a3a1a] mb-2 tracking-wide">Cheesecake de Maracuyá</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed mb-4">Base cremosa con cobertura de pulpa. Tendencia en pastelerías premium a nivel nacional.</p>
+                    <div class="flex gap-4 text-[10px] text-gray-400 font-medium">
+                        <span>⏱ 45 min</span>
+                        <span>👥 8 porciones</span>
+                        <span>⭐ Premium</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-[#f0f7ee] py-20 text-center">
+        <span class="text-[#2d6a4f] font-bold uppercase tracking-widest text-xs">¿Listo para empezar?</span>
+        <h2 class="text-4xl font-black italic uppercase mt-2 mb-6 text-gray-800">Adquiere tu maracuyá</h2>
+        <p class="text-gray-500 max-w-xl mx-auto mb-10 leading-relaxed">Vendemos en toneladas directamente del campo. Contáctanos y te asesoramos con la cantidad y calidad que tu negocio necesita.</p>
+        <a href="{{ url_for('index') }}#contacto" class="bg-[#2d6a4f] text-white px-12 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-[#1a3a1a] transition shadow-lg">Contáctanos ahora</a>
+    </section>
+
+    <!-- MODAL -->
+    <div id="modalBg" class="modal-bg">
+        <div class="modal-contenido">
+            <div class="bg-[#2d6a4f] p-6 text-white">
+                <button onclick="cerrarModal()" class="float-right bg-white/20 border-none text-white w-7 h-7 rounded-full cursor-pointer text-sm">✕</button>
+                <span id="modalBadge" class="inline-block bg-white/20 text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3"></span>
+                <h3 id="modalTitulo" class="text-2xl font-black uppercase"></h3>
+            </div>
+            <div class="p-6">
+                <div class="mb-5">
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-[#2d6a4f] mb-3">Ingredientes principales</h4>
+                    <ul id="modalIngredientes" class="space-y-1 text-sm text-gray-600"></ul>
+                </div>
+                <div class="mb-6">
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-[#2d6a4f] mb-3">Preparación</h4>
+                    <ul id="modalPreparacion" class="space-y-1 text-sm text-gray-600"></ul>
+                </div>
+                <a href="{{ url_for('index') }}#contacto" class="block text-center bg-[#2d6a4f] text-white font-bold px-8 py-3 rounded-full uppercase tracking-widest text-xs hover:bg-[#1a3a1a] transition">¿Te interesa? Contáctanos para adquirir maracuyá</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#1a3a1a] text-white pt-16 pb-8 px-8">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 items-start pb-12 border-b border-white/10">
+            <div class="flex flex-col items-start gap-4">
+                <img src="{{ url_for('static', filename='img/logos/logo.png') }}" alt="Logo Kawsay" class="h-20 brightness-0 invert opacity-90">
+                <p class="text-white/50 text-xs leading-relaxed">Del corazón del campo peruano al mundo. Maracuyá de la más alta calidad.</p>
+            </div>
+            <div class="space-y-3">
+                <h3 class="font-bold text-sm uppercase tracking-widest mb-5 text-[#8cc682]">Contacto</h3>
+                <p class="text-white/60 text-xs">📍 Quilmaná, 261</p>
+                <p class="text-white/60 text-xs">📞 (+993) 837 883388</p>
+                <p class="text-white/60 text-xs">✉️ Kawsay@gmail.com</p>
+                <p class="text-white/60 text-xs">🌐 www.kawsay.com</p>
+            </div>
+            <div class="space-y-3">
+                <h3 class="font-bold text-sm uppercase tracking-widest mb-5 text-[#8cc682]">Información</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-white/60 text-xs hover:text-[#8cc682] transition">Nosotros</a></li>
+                    <li><a href="#" class="text-white/60 text-xs hover:text-[#8cc682] transition">Socios</a></li>
+                    <li><a href="#" class="text-white/60 text-xs hover:text-[#8cc682] transition">Términos y Condiciones</a></li>
+                    <li><a href="#" class="text-white/60 text-xs hover:text-[#8cc682] transition">Libro de Reclamaciones</a></li>
+                </ul>
+            </div>
+            <div class="space-y-3">
+                <h3 class="font-bold text-sm uppercase tracking-widest mb-5 text-[#8cc682]">Navegación</h3>
+                <ul class="space-y-2">
+                    <li><a href="{{ url_for('index') }}" class="text-white/60 text-xs hover:text-[#8cc682] transition">Inicio</a></li>
+                    <li><a href="{{ url_for('origen') }}" class="text-white/60 text-xs hover:text-[#8cc682] transition">Origen</a></li>
+                    <li><a href="#" class="text-white/60 text-xs hover:text-[#8cc682] transition">Socios</a></li>
+                    <li><a href="{{ url_for('mision') }}" class="text-white/60 text-xs hover:text-[#8cc682] transition">Misión y Visión</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto pt-8 flex justify-between items-center">
+            <p class="text-white/30 text-[10px] uppercase tracking-widest">© 2024 Kawsay. Todos los derechos reservados.</p>
+            <p class="text-white/30 text-[10px] uppercase tracking-widest">Hecho con ❤️ en Perú</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/recetas.js') }}"></script>
+</body>
+</html>

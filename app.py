@@ -22,6 +22,10 @@ def convocatorias():
 def produccion():
     return render_template('produccion.html')
 
+@app.route('/recetas.html')
+def recetas():
+    return render_template('recetas.html')
+
 # ESTO SIEMPRE AL FINAL
 if __name__ == '__main__':
     app.run(debug=True)

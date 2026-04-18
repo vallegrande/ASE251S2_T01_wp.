@@ -333,3 +333,44 @@
     transform: translateY(-8px);
     box-shadow: 0 20px 40px rgba(0,0,0,0.08);
 }
+/* === RECETAS === */
+.receta-card {
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.receta-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.filtro-activo {
+    background: #2d6a4f !important;
+    color: white !important;
+}
+
+.modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-bg.open {
+    display: flex;
+}
+
+.modal-contenido {
+    background: white;
+    border-radius: 20px;
+    max-width: 520px;
+    width: 90%;
+    overflow: hidden;
+    max-height: 90vh;
+    overflow-y: auto;
+}
